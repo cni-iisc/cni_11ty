@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Check out code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Sync rpcourse content (on dispatch from RP-course)
         if: github.event_name == 'repository_dispatch'
@@ -42,12 +42,12 @@ jobs:
           fi
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Cache optimized images and remote-fetch cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           # docs/img holds the generated derivatives; preserving it between runs
           # lets eleventy-img skip re-encoding unchanged images (incremental
@@ -71,7 +71,7 @@ jobs:
         run: npx @11ty/eleventy
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           publish_dir: ./docs
           publish_branch: gh-pages
