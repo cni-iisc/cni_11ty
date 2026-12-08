@@ -22,7 +22,7 @@ permalink: "/"
     {
       "title": {{ seminar.data.title | dump | safe }},
       "url": {{ seminar.url | dump | safe }},
-      "date": {{ seminar.date | dump | safe }},
+      "date": {{ seminar.data.date | seminarIso | dump | safe }},
       "recorded_video": {{ seminar.data.recorded_video | dump | safe }},
       "img": {{ carousel.src | dump | safe }},
       "srcset": {{ carousel.srcset | dump | safe }}

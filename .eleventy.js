@@ -246,12 +246,11 @@ module.exports = function (eleventyConfig) {
     collection.filter((item) => seminarStatusOf(item.data.date) === status)
   );
 
-  eleventyConfig.addNunjucksFilter("upcoming", function (collection) {
-    const carouselCfg = require("./_data/carousel.json");
-    const afterSeconds = (carouselCfg.showSeminarAfterSeconds || 3600) * 1000;
-    const cutoff = new Date(Date.now() - afterSeconds);
-    return collection.filter(item => item.date > cutoff);
-  });
+  // Home carousel: seminars not yet past start + grace, read as IST (the same
+  // rule as the upcoming cards on /seminars/).
+  eleventyConfig.addNunjucksFilter("upcoming", (collection) =>
+    collection.filter((item) => seminarStatusOf(item.data.date) === "upcoming")
+  );
 
   eleventyConfig.addNunjucksFilter("showcases", function (collection) {
     return collection.filter(item => item.data.showcase);
