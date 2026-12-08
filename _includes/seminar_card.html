@@ -1,0 +1,57 @@
+{#- One seminar card, shared by /seminars/ and the yearly archive pages.
+    Expects `seminar`; optional `seminar_status` ("upcoming" | "concluded",
+    default "concluded"). Elements marked .upcoming-only are hidden by CSS once
+    the card is concluded, so the client-side switch only flips a class. -#}
+{%- set seminar_status = seminar_status or "concluded" -%}
+{%- set seminar_year = seminar.data.date | date("yyyy") -%}
+{%- set seminar_time = seminar.data.date | utcDate -%}
+{%- set seminar_day = seminar_time | date("yyyy-MM-dd") -%}
+<div class="col-lg-3 col-sm-6 mb-2 d-flex justify-content-center gap-0 seminar-col">
+  <div class="card mb-3 seminar-card is-{{ seminar_status }}" data-start="{{ seminar.data.date | seminarIso }}">
+    {% if seminar_year == 2019 or seminar_year == 2020 %}
+    <img class="card-img-top img-fluid" src="/{{ seminar.data.img }}" alt="{{ seminar.data.title }}">
+    {% elif seminar.data.recorded_video %}
+    <img class="card-img-top img-fluid yt-thumb" src="/assets/img/thumbs/{{ seminar.data.recorded_video }}-hq.jpg"
+      alt="{{ seminar.data.title }}">
+    {% elif seminar.data.img %}
+    {% if seminar.data.img.startsWith('/') %}{% set imgSrc = seminar.data.img.slice(1) %}{% else %}{% set imgSrc = seminar.data.img %}{% endif %}
+    <img class="card-img-top img-fluid" src="/{{ imgSrc }}" alt="{{ seminar.data.title }}">
+    {% endif %}
+    <div class="card-body">
+      <p class="card-text seminar-card__meta">
+        <span>#{{ seminar.data.n }}</span>
+        <span class="seminar-card__badge upcoming-only">Upcoming</span>
+      </p>
+      {% if seminar.fileSlug | length == 1 %}
+      <a href="/seminars/{{ seminar_day }}-{{ seminar.fileSlug }}/" class="card-anchor">
+      {% else %}
+      <a href="/seminars/{{ seminar.fileSlug }}/" class="card-anchor">
+      {% endif %}
+        <h6 class="card-text">{{ seminar.data.title }}</h6>
+      </a>
+      {% if seminar.data.speaker_url %}
+      <a href="{{ seminar.data.speaker_url }}" class="card-anchor">
+        <p class="card-text">{{ seminar.data.speaker }}</p>
+      </a>
+      {% else %}
+      <p class="card-text">{{ seminar.data.speaker }}</p>
+      {% endif %}
+      <p class="card-text">{{ seminar_day | date("MMMM dd, yyyy") }}<span class="upcoming-only"> at {{ seminar_time | formatTime }} (IST)</span></p>
+      {% if seminar.data.Venue %}
+      <p class="card-text upcoming-only">Venue: {{ seminar.data.Venue }}</p>
+      {% endif %}
+      <div class="d-flex align-items-center flex-wrap gap-2 seminar-card__actions">
+        {% if seminar.data.zoom_link %}
+        <a href="{{ seminar.data.zoom_link }}" target="_blank" class="btn btn-sm seminar-card__join upcoming-only" role="button">Join on Zoom</a>
+        {% endif %}
+        {% if seminar.data.online_link %}
+        <a href="{{ seminar.data.online_link }}" target="_blank" class="btn btn-sm seminar-card__join upcoming-only" role="button">Join online</a>
+        {% endif %}
+        {% if seminar.data.recorded_video %}
+        <a href="https://www.youtube.com/watch?v={{ seminar.data.recorded_video }}" target="_blank" class="seminar-card__yt"
+          aria-label="Watch on YouTube"><i class="fab fa-youtube fa-2x"></i></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

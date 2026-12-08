@@ -7,31 +7,6 @@ redirect_from: /networks-seminar/
 this_year: 2026
 ---
 <script src="https://apis.google.com/js/platform.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  Array.from(document.getElementsByClassName("upcomingSeminar")).forEach(element => {
-      semtime = new Date(element.dataset.time);
-      if (semtime < new Date()) {
-        element.remove();
-      }
-    });
-
-    Array.from(document.getElementsByClassName("past-seminars")).forEach(element => {
-      semtime = new Date(element.dataset.time);
-      if (semtime >= new Date()) {
-        element.remove();
-      }
-    });
-
-    const upcomingTitle = document.getElementsByTagName("h3");
-    for (let i = 1; i < upcomingTitle.length; i++) {
-      upcomingTitle[i].style.display = "none";
-    }
-    if (upcomingTitle.length > 1) {
-      upcomingTitle[0].childNodes[0].nodeValue = "Upcoming Seminars";
-    }
-});
-</script>
 
 <link rel="stylesheet" href="/assets/css/seminar_cards.css">
 
@@ -61,81 +36,22 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 
 
-{% set seminars = collections.seminars | sort('date') %}
-{% for seminar in seminars %}
-{% set seminar_date = seminar.data.date | utcDate %}
-{% set seminar_time = seminar.data.date | utcDate %}
-{% set seminar_date = seminar_date | date("yyyy-MM-dd") %}
-{% set seminar_year = seminar.data.date | date("yyyy") %}
-{% if seminar_year == footerInfo.currentYear %}
-<div class="container my-4 upcomingSeminar" data-time="{{ seminar_time }}">
-  <div class="row">
-    <div class="col-md-12">
-      <h3 class="text-center">Upcoming Seminar</h3>
-    </div>
+{#- Each seminar renders once, as a card, in the grid its build-time status
+    picks. The script below re-checks on every page load (and each minute) and
+    moves cards whose start + grace has passed into "Concluded", so the page
+    stays correct between site rebuilds. -#}
+{%- set upcomingSeminars = collections.seminars | seminarsWithStatus("upcoming") | sort(false, false, 'date') -%}
+{%- set concludedSeminars = collections.seminars | seminarsWithStatus("concluded") | sort(false, false, 'date') | reverse -%}
+
+<section class="container my-4 seminar-section" id="upcoming-seminars"{% if not upcomingSeminars.length %} hidden{% endif %}>
+  <h3 class="text-center mb-3">Upcoming Seminars</h3>
+  <div class="row justify-content-center gap-0" id="upcoming-seminar-grid">
+    {% for seminar in upcomingSeminars %}
+    {% set seminar_status = "upcoming" %}
+    {% include "seminar_card.html" %}
+    {% endfor %}
   </div>
-  <div class="row align-items-center">
-    <!-- Image Column -->
-    <div class="col-md-6">
-      {% if seminar.data.recorded_video %}
-      {% set videoId = seminar.data.recorded_video %}
-      <img class="img-fluid rounded yt-thumb" src="/assets/img/thumbs/{{ videoId }}-hq.jpg"
-        alt="{{ seminar.data.title }}">
-      {% elif seminar.data.img %}
-      {% if seminar.data.img.startsWith('/') %}
-      {% set imgSrc = seminar.data.img.slice(1) %}
-      {% else %}
-      {% set imgSrc = seminar.data.img %}
-      {% endif %}
-      <img class="img-fluid rounded" src="/{{ imgSrc }}" alt="{{ seminar.data.title }} img">
-      {% endif %}
-    </div>
-
-    <!-- Content Column -->
-    <div class="col-md-6">
-      {% if seminar.fileSlug | length == 1 %}
-      <a href="/seminars/{{ seminar_date }}-{{ seminar.fileSlug }}/">
-        {% else %}
-        <a href="/seminars/{{ seminar.fileSlug }}/">
-          {% endif %}
-          <h5 class="card-text">{{ seminar.data.title }}</h5>
-        </a>
-
-        {% if seminar.data.speaker_url %}
-        <a href="{{ seminar.data.speaker_url }}">
-          <p class="card-text">{{ seminar.data.speaker }}</p>
-        </a>
-        {% else %}
-        <p class="card-text">{{ seminar.data.speaker }}</p>
-        {% endif %}
-        <br>
-        <p class="card-text">{{ seminar_date | date("MMMM dd, yyyy") }} at {{ seminar_time | formatTime }} (IST)<br>
-          Venue: {{ seminar.data.Venue }}</p>
-
-        <div class="d-flex align-items-center gap-3">
-          {% if seminar.data.zoom_link %}
-          <a href="{{ seminar.data.zoom_link }}" target="_blank" class="btn button-style btn-lg" role="button"
-            aria-pressed="true">Join on Zoom</a>
-          {% endif %}
-          {% if seminar.data.online_link %}
-          <a href="{{ seminar.data.online_link }}" target="_blank" class="btn button-style btn-lg" role="button"
-            aria-pressed="true">Join online</a>
-          {% endif %}
-
-          {% if seminar.data.recorded_video %}
-          <a href="https://www.youtube.com/watch?v={{ seminar.data.recorded_video }}" target="_blank"
-            style="color: #ec3c3c;" onmouseover="this.style.color='var(--hyperlink-clr)';" onmouseout="this.style.color='#FF4D4D';">
-            <i class="fab fa-youtube fa-3x"></i>
-          </a>
-          {% endif %}
-        </div>
-    </div>
-  </div>
-</div>
-
-{% endif %}
-{% endfor %}
-
+</section>
 
 <div class="container my-4">
   <div class="row text-center">
@@ -152,64 +68,39 @@ document.addEventListener("DOMContentLoaded", function() {
     </div>
   </div>
 </div>
-</div>
 
-{% set seminars = collections.seminars | sort('date') | reverse %}
-<div class="container justify-content-center">
-  <div class="row jusitfy-content-center gap-0">
-    {% for seminar in seminars %}
-    {% set seminar_date = seminar.data.date | utcDate %}
-    {% set seminar_year = seminar.data.date | date("yyyy") %}
-    {% set seminar_date = seminar_date | date("yyyy-MM-dd") %}
-    {% if seminar_year == footerInfo.currentYear %}
-    <div class="col-lg-3 col-sm-6 mb-2 d-flex justify-content-center gap-0 past-seminars" data-time = "{{ seminar.data.date | utcDate }}">
-      <div class="card mb-3">
-        {% if seminar.data.recorded_video %}
-        {% set videoId = seminar.data.recorded_video %}
-        <img class="card-img-top img-fluid yt-thumb" src="/assets/img/thumbs/{{ videoId }}-hq.jpg"
-          alt="Card image cap">
-        {% elif seminar.data.img %}
-        {% if seminar.data.img.startsWith('/') %}
-        {% set imgSrc = seminar.data.img.slice(1) %}
-        {% else %}
-        {% set imgSrc = seminar.data.img %}
-        {% endif %}
-        <img class="card-img-top img-fluid" src="/{{ imgSrc }}" alt="{{ seminar.data.title }}">
-        {% endif %}
-        <div class="card-body">
-          <p class="card-text">#{{ seminar.data.n }}</p>
-          {% if seminar.fileSlug | length == 1 %}
-            <a href="/seminars/{{ seminar_date }}-{{ seminar.fileSlug }}" class="card-anchor">
-          {% else %}
-            <a href="/seminars/{{ seminar.fileSlug }}/" class="card-anchor">
-          {% endif %}
-            <h6 class="card-text">{{ seminar.data.title }}</h6>
-            </a>
-            {% if seminar.data.speaker_url %}
-            <a href="{{ seminar.data.speaker_url}}" class="card-anchor">
-              <p class="card-text">{{ seminar.data.speaker }}</p>
-            </a>
-            {% else %}
-            <p class="card-text">{{ seminar.data.speaker }}</p>
-            {% endif %}
-            <p class="card-text">{{ seminar_date | date("MMMM dd, yyyy") }}</p>
-            {% if seminar.data.recorded_video %}
-            <a href="https://www.youtube.com/watch?v={{ seminar.data.recorded_video }}" target="_blank"
-              style="color: #ec3c3c;" onmouseover="this.style.color='var(--hyperlink-clr)';"
-              onmouseout="this.style.color='#ec3c3c';">
-              <i class="fab fa-youtube fa-2x"></i>
-            </a>
-            {% endif %}
-            <!-- {% if seminar.data.slides %}
-            <a href="{{ seminar.data.slides }}" target="_blank" style="color:var(--hyperlink-clr);"
-              onmouseover="this.style.color='var(--hover-clr)';" onmouseout="this.style.color='var(--hyperlink-clr)';">
-              <i class="fas fa-file-powerpoint fa-2x"></i>
-            </a>
-            {% endif %} -->
-        </div>
-      </div>
+<section class="container my-4 seminar-section" id="concluded-seminars">
+  <h3 class="text-center mb-3">Concluded Seminars</h3>
+  <div class="row justify-content-center gap-0" id="concluded-seminar-grid">
+    {% for seminar in concludedSeminars %}
+    {% if (seminar.data.date | date("yyyy")) == footerInfo.currentYear %}
+    {% set seminar_status = "concluded" %}
+    {% include "seminar_card.html" %}
+    {% endif %}
+    {% endfor %}
   </div>
-  {% endif %}
-  {% endfor %}
-</div>
-</div>
+</section>
+
+<script>
+(function () {
+  var GRACE_MS = {{ seminarGraceSeconds }} * 1000;
+  var upcomingSection = document.getElementById("upcoming-seminars");
+  var upcomingGrid = document.getElementById("upcoming-seminar-grid");
+  var concludedGrid = document.getElementById("concluded-seminar-grid");
+
+  function refreshSeminars() {
+    var now = Date.now();
+    // Upcoming cards are in ascending date order; prepending each one that
+    // has concluded keeps the concluded grid newest-first.
+    upcomingGrid.querySelectorAll(".seminar-card.is-upcoming").forEach(function (card) {
+      if (Date.parse(card.dataset.start) + GRACE_MS > now) return;
+      card.classList.replace("is-upcoming", "is-concluded");
+      concludedGrid.prepend(card.closest(".seminar-col"));
+    });
+    upcomingSection.hidden = !upcomingGrid.querySelector(".seminar-card");
+  }
+
+  refreshSeminars();
+  setInterval(refreshSeminars, 60 * 1000);
+})();
+</script>

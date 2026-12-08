@@ -222,6 +222,30 @@ module.exports = function (eleventyConfig) {
 
 
 
+  // Seminar front-matter dates are IST wall-clock times ("2026-12-09T11:30:00")
+  // that YAML parses as UTC. seminarIso turns one into an unambiguous ISO
+  // instant (with the +05:30 offset) for the client-side upcoming→concluded
+  // switch; seminarStatus classifies it at build time. A seminar stays
+  // "upcoming" until showSeminarAfterSeconds (carousel.json) after it starts,
+  // so the Join button stays up while it runs and it leaves the home carousel
+  // and the upcoming grid at the same moment.
+  const IST_OFFSET_MS = 330 * 60 * 1000;
+  const seminarGraceSeconds = () =>
+    require("./_data/carousel.json").showSeminarAfterSeconds || 3600;
+  eleventyConfig.addGlobalData("seminarGraceSeconds", seminarGraceSeconds);
+  eleventyConfig.addFilter("seminarIso", (date) =>
+    DateTime.fromJSDate(new Date(date), { zone: "UTC" }).toFormat("yyyy-MM-dd'T'HH:mm:ss") + "+05:30"
+  );
+  const seminarStatusOf = (date) => {
+    const startsAt = new Date(date).getTime() - IST_OFFSET_MS;
+    return startsAt + seminarGraceSeconds() * 1000 > Date.now() ? "upcoming" : "concluded";
+  };
+  eleventyConfig.addFilter("seminarStatus", seminarStatusOf);
+
+  eleventyConfig.addFilter("seminarsWithStatus", (collection, status) =>
+    collection.filter((item) => seminarStatusOf(item.data.date) === status)
+  );
+
   eleventyConfig.addNunjucksFilter("upcoming", function (collection) {
     const carouselCfg = require("./_data/carousel.json");
     const afterSeconds = (carouselCfg.showSeminarAfterSeconds || 3600) * 1000;

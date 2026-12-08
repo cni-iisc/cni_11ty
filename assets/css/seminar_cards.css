@@ -8,7 +8,9 @@ html, body {
   background-color: var(--navbar-clr);
   transition: 0.3s;
   width: 300px;
-  height: 470px;
+  /* min-height (not height) so the longer upcoming cards (time, venue, Join
+     button) grow instead of overflowing; cards in a row stretch to match. */
+  min-height: 470px;
   border-radius: 10px;
   border-color: var(--navbar-clr);
   color: #ffffff;
@@ -16,7 +18,6 @@ html, body {
 
 .card-body {
   width: 100%;
-  height: 300px;
   text-align: left;
 }
 
@@ -94,4 +95,68 @@ html, body {
   padding: 10px 20px;
   font-size: 2.5rem;
   font-weight: bold;
+}
+
+
+/* ---- Seminar card states -------------------------------------------------
+   Every seminar card carries .is-upcoming or .is-concluded (set at build time
+   from the date and re-checked in the browser on /seminars/). Concluding a
+   seminar only flips that class: the .upcoming-only details (time, venue,
+   Join buttons, badge) hide and the card takes the concluded colours. */
+.seminar-card {
+  --seminar-accent: #f2b134;
+}
+
+.seminar-card.is-upcoming {
+  /* Warm burgundy: a different hue family from the slate-teal concluded
+     cards (--navbar-clr), not just a different shade. White text ~10:1. */
+  background-color: #6b2737;
+  border: 0;
+  border-top: 5px solid var(--seminar-accent);
+}
+
+.seminar-card.is-upcoming:hover {
+  box-shadow: 0 0 12px var(--seminar-accent);
+}
+
+.seminar-card.is-concluded .upcoming-only {
+  display: none !important;
+}
+
+.seminar-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.seminar-card__badge {
+  background-color: var(--seminar-accent);
+  color: #1d2b2f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.seminar-card .seminar-card__join {
+  background-color: var(--seminar-accent);
+  border: 2px solid var(--seminar-accent);
+  color: #1d2b2f;
+  font-weight: 600;
+}
+
+.seminar-card .seminar-card__join:hover,
+.seminar-card .seminar-card__join:focus-visible {
+  background-color: transparent;
+  color: var(--seminar-accent);
+}
+
+.seminar-card .seminar-card__yt {
+  color: #ec3c3c;
+}
+
+.seminar-card .seminar-card__yt:hover {
+  color: var(--hyperlink-clr);
 }
