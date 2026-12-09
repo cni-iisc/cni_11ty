@@ -4,26 +4,6 @@
   "storageKey": "cniInternal",
   "links": [
     {
-      "title": "Workflows",
-      "url": "https://outreach.cnint.in/",
-      "description": "Landing page of the CNI outreach webapp: all workflows in one place."
-    },
-    {
-      "title": "Seminars",
-      "url": "https://outreach.cnint.in/seminars",
-      "description": "Create, edit, preview and publish seminar entries and posters."
-    },
-    {
-      "title": "Visitors",
-      "url": "https://outreach.cnint.in/visitors",
-      "description": "Add or edit entries in the website's visitors register."
-    },
-    {
-      "title": "Newsletter",
-      "url": "https://outreach.cnint.in/newsletter",
-      "description": "Prepare the monthly CNI Connect edition."
-    },
-    {
       "title": "Speaker recommendations",
       "url": "https://outreach.cnint.in/speaker-rec/",
       "description": "Recommend speakers for the CNI seminar series."

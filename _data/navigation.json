@@ -1,5 +1,10 @@
 [
     {
+        "title": "Internal",
+        "url": "/internal/",
+        "internal": true
+    },
+    {
         "title": "People",
         "url": "#",
         "submenu": [
@@ -92,10 +97,5 @@
     {
         "title": "Opportunities",
         "url": "/opportunities/"
-    },
-    {
-        "title": "Internal",
-        "url": "/internal/",
-        "internal": true
     }
 ]

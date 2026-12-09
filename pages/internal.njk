@@ -26,10 +26,11 @@ noindex: true
       {% endfor %}
     </div>
 
-    <p class="small text-body-secondary">
-      This page and the Internal menu item appear in this browser because you have opened {{ internal.host }} from it.
-      <a href="/" id="internal-hide">Hide them on this browser</a>.
-    </p>
+    <p><em>
+      The Internal menu and this page on the CNI website appear only in browser profiles where you have
+      visited {{ internal.host }} in the recent past. We recommend that you save or bookmark the links above,
+      so that you can find them easily from any computer that you use.
+    </em></p>
   </div>
 
   <div class="public-only">
@@ -41,9 +42,3 @@ noindex: true
   </div>
 </div>
 
-<script>
-  // The link goes to the home page; drop the marker first so the menu item is gone there.
-  document.getElementById("internal-hide").addEventListener("click", function () {
-    try { localStorage.removeItem({{ internal.storageKey | dump | safe }}); } catch (e) {}
-  });
-</script>
