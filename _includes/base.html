@@ -27,6 +27,22 @@
         <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" media="(prefers-color-scheme: light)" />
 
         <title>{{ title }} | CNI</title>
+        {% if noindex %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+        {#- Internal (IISc) links: shown only in browsers that visited
+            outreach.cnint.in, which sends them through /internal/enable/ to set
+            this marker. Cosmetic only: the page itself is public. Runs before
+            the navbar renders so the menu item doesn't flash. -#}
+        <script>
+            try {
+                if (localStorage.getItem({{ internal.storageKey | dump | safe }})) {
+                    document.documentElement.classList.add("cni-internal");
+                }
+            } catch (e) {}
+        </script>
+        <style>
+            html:not(.cni-internal) .internal-only { display: none !important; }
+            html.cni-internal .public-only { display: none !important; }
+        </style>
         <!-- Bootstrap CSS -->
         <link
             href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -190,7 +206,7 @@
                 <div class="collapse navbar-collapse justify-content-end" id="navbarText">
                     <ul class="navbar-nav">
                         {% for item in navigation %} {% if item.submenu %}
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown{% if item.internal %} internal-only{% endif %}">
                             <a
                                 class="nav-link dropdown-toggle"
                                 href="#"
@@ -214,7 +230,7 @@
                             </ul>
                         </li>
                         {% else %}
-                        <li class="nav-item">
+                        <li class="nav-item{% if item.internal %} internal-only{% endif %}">
                             <a class="nav-link" href="{{ item.url }}">{{ item.title }}</a>
                         </li>
                         {% endif %} {% endfor %}

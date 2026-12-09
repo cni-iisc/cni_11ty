@@ -1,0 +1,49 @@
+---
+layout: base.html
+title: Internal (IISc)
+permalink: /internal/
+noindex: true
+---
+{#- Links for IISc users to the CNI outreach webapp. Visible only in browsers
+    marked by /internal/enable/ (see _includes/base.html). This page is public
+    on GitHub Pages, so it must not contain anything confidential. Links are in
+    _data/internal.json. -#}
+<div class="container my-4" style="max-width: 850px;">
+  <h2 class="text-center mt-2 mb-4">Internal (IISc)</h2>
+
+  <div class="internal-only">
+    <p>
+      Links to the CNI outreach webapp at <strong>{{ internal.host }}</strong>. It is reachable only from the
+      IISc network: when you are off campus, connect to the IISc VPN first.
+    </p>
+
+    <div class="list-group mb-4">
+      {% for link in internal.links %}
+      <a href="{{ link.url }}" class="list-group-item list-group-item-action" target="_blank" rel="noopener">
+        <div class="fw-semibold">{{ link.title }}</div>
+        <div class="small text-body-secondary">{{ link.description }}</div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <p class="small text-body-secondary">
+      This page and the Internal menu item appear in this browser because you have opened {{ internal.host }} from it.
+      <a href="/" id="internal-hide">Hide them on this browser</a>.
+    </p>
+  </div>
+
+  <div class="public-only">
+    <p>
+      This page is for IISc members of the Centre for Networked Intelligence. To see it, open
+      <strong>{{ internal.host }}</strong> once from the IISc network in this browser.
+    </p>
+    <p><a href="/">Back to the home page</a></p>
+  </div>
+</div>
+
+<script>
+  // The link goes to the home page; drop the marker first so the menu item is gone there.
+  document.getElementById("internal-hide").addEventListener("click", function () {
+    try { localStorage.removeItem({{ internal.storageKey | dump | safe }}); } catch (e) {}
+  });
+</script>

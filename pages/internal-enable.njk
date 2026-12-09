@@ -1,0 +1,39 @@
+---
+layout: base.html
+title: Internal links enabled
+permalink: /internal/enable/
+noindex: true
+---
+{#- Entry point from the outreach webapp: {{ internal.host }} links or redirects
+    here, optionally with ?return=<URL on {{ internal.host }}>. Marks this browser
+    so the Internal menu item and /internal/ page show (see _includes/base.html),
+    then goes back. Only https URLs on internal.host are followed, so this page
+    can't be used to redirect people elsewhere. -#}
+<div class="container my-4" style="max-width: 850px;">
+  <h2 class="text-center mt-2 mb-4">Internal links</h2>
+  <div class="internal-only">
+    <p>The <a href="/internal/">Internal</a> menu item is now shown in this browser.</p>
+  </div>
+  <noscript><p>Internal links need JavaScript to be enabled.</p></noscript>
+</div>
+
+<script>
+  (function () {
+    var KEY = {{ internal.storageKey | dump | safe }};
+    var HOST = {{ internal.host | dump | safe }};
+    var now = new Date().toISOString();
+    try {
+      var prev = JSON.parse(localStorage.getItem(KEY) || "null");
+      localStorage.setItem(KEY, JSON.stringify({ since: (prev && prev.since) || now, refreshed: now }));
+      document.documentElement.classList.add("cni-internal");
+    } catch (e) {
+      return; // storage blocked: nothing to remember, stay on this page
+    }
+    var target = new URLSearchParams(window.location.search).get("return");
+    if (!target) return;
+    try {
+      var url = new URL(target);
+      if (url.protocol === "https:" && url.hostname === HOST) window.location.replace(url.href);
+    } catch (e) {}
+  })();
+</script>

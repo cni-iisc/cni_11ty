@@ -92,5 +92,10 @@
     {
         "title": "Opportunities",
         "url": "/opportunities/"
+    },
+    {
+        "title": "Internal",
+        "url": "/internal/",
+        "internal": true
     }
 ]
