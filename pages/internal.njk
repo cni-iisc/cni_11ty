@@ -8,10 +8,56 @@ noindex: true
     marked by /internal/enable/ (see _includes/base.html). This page is public
     on GitHub Pages, so it must not contain anything confidential. Links are in
     _data/internal.json. -#}
-<div class="container my-4" style="max-width: 850px;">
+<style>
+  /* The same accents as the outreach webapp's landing pages (internal_webapp static/css/app.css):
+     teal → green for IISc users. Scoped to this page. */
+  .cni-int {
+    --a1: #0f9d8a; --a2: #63c132;
+    position: relative;
+  }
+  .cni-int::before {                         /* a faint wash fading down from the top */
+    content: ""; position: absolute; inset: -2rem -50vw auto -50vw; height: 340px; z-index: -1;
+    background:
+      radial-gradient(700px 300px at 30% 0, rgba(111, 66, 193, .10), transparent 70%),
+      radial-gradient(700px 300px at 70% 0, rgba(15, 157, 138, .14), transparent 70%);
+    pointer-events: none;
+  }
+  .cni-int h2 {
+    font-weight: 700;
+    background: linear-gradient(90deg, #6f42c1, #0d6efd 45%, var(--a1));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cni-int-box {
+    position: relative; overflow: hidden;
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid rgba(0, 0, 0, .07); border-radius: .9rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+    box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .04);
+  }
+  .cni-int-box::before {                     /* the fading strip along the top */
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--a1), var(--a2) 55%, transparent);
+  }
+  .cni-int-box::after {                      /* a soft glow in the corner */
+    content: ""; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(99, 193, 50, .16), transparent 70%);
+    pointer-events: none;
+  }
+  .cni-int-caption {
+    font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--a1); margin-bottom: .5rem;
+  }
+  .cni-int-box .list-group-item { border-left: 3px solid transparent; }
+  .cni-int-box .list-group-item:hover {
+    border-left-color: var(--a1);
+    background: linear-gradient(90deg, rgba(15, 157, 138, .08), transparent 70%);
+  }
+</style>
+<div class="container my-4 cni-int" style="max-width: 850px;">
   <h2 class="text-center mt-2 mb-4">Internal (IISc)</h2>
 
-  <div class="internal-only">
+  <div class="internal-only cni-int-box">
+    <div class="cni-int-caption">Links for IISc users</div>
     <p>
       Links to the CNI outreach webapp at <strong>{{ internal.host }}</strong>. It is reachable only from the
       IISc network: when you are off campus, connect to the IISc VPN first.
@@ -26,7 +72,7 @@ noindex: true
       {% endfor %}
     </div>
 
-    <p><em>
+    <p class="mb-0"><em>
       The Internal menu and this page on the CNI website appear only in browser profiles where you have
       visited {{ internal.host }} in the recent past. We recommend that you save or bookmark the links above,
       so that you can find them easily from any computer that you use.
