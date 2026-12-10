@@ -1,0 +1,108 @@
+
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="Design the Change You Want to See: Performative Reinforcement Learning with Applications in Long-Term Fairness"><meta property="og:description" content="Centre for Networked Intelligence, under the division of EECS and RBCCPS, IISc, aims to develop next generation networking methodologies and concept solutions that can derive knowledge from evolved networks of the future."><meta property="og:url" content="/seminars/2026-12-17/"><meta property="og:image" content="/assets/img/seminars/2026/2026-12-17.jpg"><meta property="og:image:alt" content="Design the Change You Want to See: Performative Reinforcement Learning with Applications in Long-Term Fairness"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Design the Change You Want to See: Performative Reinforcement Learning with Applications in Long-Term Fairness"><meta name="twitter:description" content="Centre for Networked Intelligence, under the division of EECS and RBCCPS, IISc, aims to develop next generation networking methodologies and concept solutions that can derive knowledge from evolved networks of the future."><meta name="twitter:image" content="/assets/img/seminars/2026/2026-12-17.jpg"><meta name="twitter:image:alt" content="Design the Change You Want to See: Performative Reinforcement Learning with Applications in Long-Term Fairness"><link rel="icon" type="image/x-icon" href="/assets/images/favicon-dark.ico" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" media="(prefers-color-scheme: light)"><title>Design the Change You Want to See: Performative Reinforcement Learning with Applications in Long-Term Fairness | CNI</title><script>try {
+                if (localStorage.getItem("cniInternal")) {
+                    document.documentElement.classList.add("cni-internal");
+                }
+            } catch (e) {}</script><style>html:not(.cni-internal) .internal-only { display: none !important; }
+            html.cni-internal .public-only { display: none !important; }</style><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"><script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/8.2.0/mdb.umd.min.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/8.2.0/mdb.min.css" rel="stylesheet"><script type="text/javascript">MathJax = {
+                tex: {
+                    inlineMath: [
+                        ["$", "$"],
+                        ["\\(", "\\)"],
+                    ],
+                },
+                svg: { fontCache: "global" },
+            };</script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9KXWYD9G5G"></script><script>window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-9KXWYD9G5G");</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link rel="stylesheet" href="/assets/css/navbar_style.css"><link rel="stylesheet" href="/assets/css/footer.css"><style>/* Light theme */
+            .light-theme {
+                background-color: #f7f7f7;
+                color: #212121;
+            }
+            .light-theme td {
+                color: #212121;
+            }
+
+            /* Dark theme */
+            .dark-theme {
+                background-color: #212121;
+                color: #ffffff;
+            }
+            .dark-theme td {
+                color: white;
+            }
+
+            /* Theme toggle button styles */
+            .theme-toggle {
+                background: none;
+                border: none;
+                color: white;
+                cursor: pointer;
+                font-size: 1.2rem;
+                padding: 0.5rem;
+            }</style><script>// Theme toggle functionality
+            function setTheme(theme) {
+                if (theme === "dark") {
+                    document.body.classList.remove("light-theme");
+                    document.body.classList.add("dark-theme");
+                    localStorage.setItem("theme", "dark");
+                } else {
+                    document.body.classList.remove("dark-theme");
+                    document.body.classList.add("light-theme");
+                    localStorage.setItem("theme", "light");
+                }
+            }
+
+            // Initialize theme on page load
+            document.addEventListener("DOMContentLoaded", function () {
+                // Get saved theme or default to light
+                const savedTheme = localStorage.getItem("theme") || "light";
+                setTheme(savedTheme);
+
+                // Update icon based on current theme
+                updateThemeIcon(savedTheme);
+            });
+
+            // Toggle between light and dark themes
+            function toggleTheme() {
+                const currentTheme = document.body.classList.contains("dark-theme")
+                    ? "dark"
+                    : "light";
+                const newTheme = currentTheme === "dark" ? "light" : "dark";
+                setTheme(newTheme);
+                updateThemeIcon(newTheme);
+            }
+
+            // Update icon based on current theme
+            function updateThemeIcon(theme) {
+                const themeIcon = document.getElementById("theme-icon");
+                // themeIcon hover color should be hyperlink color
+                themeIcon.style.color = "white";
+                themeIcon.addEventListener("mouseover", function () {
+                    themeIcon.style.color = "var(--hyperlink-clr)";
+                });
+                themeIcon.addEventListener("mouseout", function () {
+                    themeIcon.style.color = "white";
+                });
+                // change icon based on theme
+                if (themeIcon) {
+                    if (theme === "dark") {
+                        themeIcon.classList.remove("bi-sun");
+                        themeIcon.classList.add("bi-moon");
+                    } else {
+                        themeIcon.classList.remove("bi-moon");
+                        themeIcon.classList.add("bi-sun");
+                    }
+                }
+            }</script></head><body><nav class="navbar navbar-expand-lg custom-navbar"><div class="container-fluid"><a class="navbar-brand" href="/"><img src="/assets/images/cni_logo.png" alt="CNI logo" style="height: 60px; width: auto" loading="eager"> </a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse justify-content-end" id="navbarText"><ul class="navbar-nav"><li class="nav-item internal-only"><a class="nav-link" href="/internal/">Internal</a></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" onmouseover="this.style.color='var(--hyperlink-clr)';" onmouseout="this.style.color='#ffffff';">People</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="/faculty/">Faculty</a></li><li><a class="dropdown-item" href="/staff/">Staff</a></li><li><a class="dropdown-item" href="/postdocs/">Postdocs</a></li><li><a class="dropdown-item" href="/phd-fellows/">PhD Fellows</a></li><li><a class="dropdown-item" href="/mtech-fellows/">MTech Fellows</a></li><li><a class="dropdown-item" href="/interns/">Interns</a></li><li><a class="dropdown-item" href="/visitors/">Visitors</a></li></ul></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" onmouseover="this.style.color='var(--hyperlink-clr)';" onmouseout="this.style.color='#ffffff';">Research</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="/projects/">Projects</a></li><li><a class="dropdown-item" href="/publications/">Publications</a></li><li><a class="dropdown-item" href="/highlights/">Highlights</a></li></ul></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" onmouseover="this.style.color='var(--hyperlink-clr)';" onmouseout="this.style.color='#ffffff';">Outreach</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="/seminars/">Seminars</a></li><li><a class="dropdown-item" href="/newsletter/latest/">Newsletters</a></li><li><a class="dropdown-item" href="/workshops/">Workshops</a></li><li><a class="dropdown-item" href="/courses/">Courses</a></li><li><a class="dropdown-item" href="/schools/">Summer School</a></li><li><a class="dropdown-item" href="/visits/">Visits</a></li><li><a class="dropdown-item" href="/news/">CNI in News</a></li><li><a class="dropdown-item" href="/hackathons">Hackathons</a></li></ul></li><li class="nav-item"><a class="nav-link" href="/opportunities/">Opportunities</a></li><li class="nav-item"><button class="theme-toggle" onclick="toggleTheme()"><i id="theme-icon" class="bi bi-sun"></i></button></li></ul></div></div></nav><link rel="stylesheet" href="/assets/css/seminar_cards.css"><div class="container-fluid text-center mt-2"><h2>CNI Seminar Series</h2><header class="mt-4"><h3>Design the Change You Want to See: Performative Reinforcement Learning with Applications in Long-Term Fairness</h3><h4><a href="https://debabrota-basu.github.io/">Prof. Debabrota Basu, Faculty, Inria at University of Lille</a></h4><h5>#333</h5></header></div><div class="container-fluid text-center" style="max-width: 800px"><div class="ratio ratio-16x9"><iframe class="img-fluid rounded" src="https://www.youtube.com/embed/V1c7IHXLcrY" title="YouTube video player" frameborder="0" allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+            " allowfullscreen=""></iframe></div><br></div><div class="container-fluid mt-4" style="max-width: 800px"><h6 class="text-center" style="width: 20px; height: 20px; display: inline-block">Abstract</h6><p>Modern AI-driven Decision Makers (ADMs) are not passive optimisers-- they interactively influence the systems that they operate within. For example, an automated loan approval system does not only optimise a bank’s long-term profits but also change the wealth dynamics in the society and often enforces the existing socioeconomic biases. First, we formalise the wealth dynamics induced by a loan approving ADM interacting with a multi-demographic population as a “performative” Markov Decision Process (MDP), and develop Eutopia (Palit et al., 2026), a lending-process simulator enabled with a novel performative data generator. Thus, we extend the scope of the existing long-term fairness literature that considers only exogenous dynamics of data. Next, to achieve the long-term optimal outcomes in performative MDPs, we propose PePG (Basu et. al, 2026)-- the first policy gradient algorithm for Performative Reinforcement Learning (PRL). We show that PePG provably converges to performative optimality, and achieves better sample-efficiency than the existing performatively stable RL algorithms. Finally, we leverage Eutopia to test PePG against the classical RL algorithms. Experimental results demonstrate that performative dynamics and social outcome aware learning enhances long-term efficiency, equity, and inclusivity.</p><br><h6 style="width: 20px; display: inline-block">Bio</h6><h5><a href="https://debabrota-basu.github.io/">Prof. Debabrota Basu, Faculty, Inria at University of Lille</a></h5><p>Debabrota Basu holds the Inria Starting Faculty Position in the Scool team (previously Sequel) of Inria Centre at Université de Lille and CNRS, France. He completed his PhD from National University of Singapore (NUS) and École Normale Supérieure (ENS), Paris. His research interest is to develop algorithms and analysis leading to statistically and computationally efficient responsible AI systems. Specifically, he studies how to develop robust, private, fair, and explainable algorithms for online learning, bandits, and reinforcement learning problems. In 2022, ANR endowed the young researcher (JCJC) award for his works on theory of responsible AI. In IJCAI'23, he presented the tutorial on "Auditing Bias of Machine Learning Algorithms: Tools and Overview". In 2024, he got elected as a scholar of European Learning and Intelligent Systems Society (ELLIS).</p></div><footer class="site-footer"><div class="footer-container"><a href="mailto:outreach.cni@iisc.ac.in" title="Email" target="_blank"><i class="fa-solid fa-envelope"></i> </a><a href="https://github.com/cni-iisc" title="GitHub" target="_blank"><i class="fa-brands fa-github"></i> </a><a href="https://x.com/cni_iisc" title="X" target="_blank"><i class="fa-brands fa-x-twitter"></i> </a><a href="https://www.linkedin.com/company/cni-iisc" title="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin"></i> </a><a href="https://www.youtube.com/@centrefornetworkedintellig5324" title="YouTube" target="_blank"><i class="fa-brands fa-youtube"></i> </a><a href="https://www.instagram.com/cni_iisc/" title="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a><p>© 2026 Centre for Networked Intelligence. All rights reserved.</p><p>Last updated: December 10, 2026</p></div></footer></body></html>
