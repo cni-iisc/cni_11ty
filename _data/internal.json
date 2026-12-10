@@ -5,12 +5,12 @@
   "links": [
     {
       "title": "Speaker recommendations",
-      "url": "https://outreach.cnint.in/speaker-rec/",
+      "url": "https://outreach.cnint.in/iisc/speaker-rec/",
       "description": "Recommend speakers for the CNI seminar series."
     },
     {
       "title": "Publication tracking",
-      "url": "https://outreach.cnint.in/publications/",
+      "url": "https://outreach.cnint.in/iisc/pub-tracking/",
       "description": "Search and update CNI publication records."
     }
   ]
