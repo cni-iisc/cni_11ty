@@ -326,3 +326,14 @@ body, html {
 .visit-facts li {
   margin-bottom: 0.4rem;
 }
+
+/* Year selector on /visitors/: larger text than the default year buttons. */
+.visitor-year-dropdown .button-year {
+  font-size: 20px;
+  padding: 8px 20px;
+}
+
+.visitor-year-dropdown .dropdown-item {
+  font-size: 20px;
+  padding: 6px 20px;
+}
