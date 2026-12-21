@@ -1,0 +1,23 @@
+{#- Year switcher shared by /seminars/, /seminars/2027/ and the yearly archive
+    pages. Expects `this_year` (shown on the button). Add a year here once. -#}
+{%- set seminarYearLinks = [
+  [2027, "/seminars/2027/"],
+  [2026, "/seminars/2026/"],
+  [2025, "/seminars/2025/"],
+  [2024, "/seminars/2024/"],
+  [2023, "/seminars/2023/"],
+  [2022, "/seminars/2022/"],
+  [2021, "/seminars/2021/"],
+  [2020, "/seminars/2020/"],
+  [2019, "/seminars/2019/"]
+] -%}
+<div class="dropdown text-center">
+  <button class="btn dropdown-toggle button-year" type="button" id="yearDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="font-size:24px; width:150px; height:60px;">
+    <span id="selectedYear">{{ this_year }}</span>
+  </button>
+  <ul class="dropdown-menu text-center" aria-labelledby="yearDropdown">
+    {%- for link in seminarYearLinks %}
+    <li><a class="dropdown-item" href="{{ link[1] }}" data-year="{{ link[0] }}">{{ link[0] }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>

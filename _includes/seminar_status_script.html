@@ -1,0 +1,27 @@
+{#- Moves cards from the upcoming grid to the concluded grid once their start +
+    grace has passed, on load and every minute, so a page stays correct between
+    site rebuilds. Expects #upcoming-seminars, #upcoming-seminar-grid and
+    #concluded-seminar-grid on the page. -#}
+<script>
+(function () {
+  var GRACE_MS = {{ seminarGraceSeconds }} * 1000;
+  var upcomingSection = document.getElementById("upcoming-seminars");
+  var upcomingGrid = document.getElementById("upcoming-seminar-grid");
+  var concludedGrid = document.getElementById("concluded-seminar-grid");
+
+  function refreshSeminars() {
+    var now = Date.now();
+    // Upcoming cards are in ascending date order; prepending each one that
+    // has concluded keeps the concluded grid newest-first.
+    upcomingGrid.querySelectorAll(".seminar-card.is-upcoming").forEach(function (card) {
+      if (Date.parse(card.dataset.start) + GRACE_MS > now) return;
+      card.classList.replace("is-upcoming", "is-concluded");
+      concludedGrid.prepend(card.closest(".seminar-col"));
+    });
+    upcomingSection.hidden = !upcomingGrid.querySelector(".seminar-card");
+  }
+
+  refreshSeminars();
+  setInterval(refreshSeminars, 60 * 1000);
+})();
+</script>

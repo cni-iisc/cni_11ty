@@ -242,6 +242,11 @@ module.exports = function (eleventyConfig) {
   };
   eleventyConfig.addFilter("seminarStatus", seminarStatusOf);
 
+  // Seminars whose IST date falls in the given calendar year (e.g. 2027).
+  eleventyConfig.addFilter("seminarsInYear", (collection, year) =>
+    collection.filter((item) => item.data.date instanceof Date
+      && item.data.date.getUTCFullYear() === Number(year))
+  );
   eleventyConfig.addFilter("seminarsWithStatus", (collection, status) =>
     collection.filter((item) => seminarStatusOf(item.data.date) === status)
   );
