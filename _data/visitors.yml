@@ -19,7 +19,7 @@
 #   institution         Affiliation during the visit.
 #   designation         Role/title, e.g. "Professor and Director of ...".
 #   academic_year       Integer START year of the academic year the visit belongs
-#                       to (2025 => "2025-26"). Drives the year filter, the
+#                       to (2025 => "2025-26", Aug 2025 – Jul 2026). Drives the year filter, the
 #                       per-year pages and the dropdown.
 #   visit_from          ISO date YYYY-MM-DD, first day of the visit.
 #                       Keep the quotes ("2026-01-13") so YAML treats it as a
@@ -197,7 +197,7 @@
       images:
         - /assets/images/people/visitors/2026/alexandre-reiffers-masson/Visit-1.JPG
         - /assets/images/people/visitors/2026/alexandre-reiffers-masson/Visit-2.JPG
-        - /assets/images/people/visitors/2026/alexandre-reiffers-masson/Visit-3.JPG
+        - /assets/images/people/visitors/2026/alexandre-reiffers-masson/Visit-3.jpg
   extra_pics: []
 
 - name: Prof. Max Pfeffer
@@ -437,10 +437,10 @@
   slug: ayalvadi-ganesh
   institution: University of Bristol
   designation: Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-09-15"
   visit_to: "2026-10-17"
-  profile_pic: '/assets/images/people/visitors/2025/ayalvadi-ganesh/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/ayalvadi-ganesh/profile.jpg'
   website: https://people.maths.bris.ac.uk/~maajg/
   google_scholar: https://scholar.google.com/citations?user=fQ0q_0YAAAAJ&hl=en
   linkedin: ''
@@ -454,7 +454,7 @@
   research_interests: []
   engagements: []
   extra_pics:
-    - /assets/images/people/visitors/2025/ayalvadi-ganesh/extra-1.jpg
+    - /assets/images/people/visitors/2026/ayalvadi-ganesh/extra-1.jpg
 - name: Prof. Narasimha Reddy
   slug: narasimha-reddy
   institution: Texas A&M University
@@ -590,10 +590,10 @@
   slug: sayak-ray-chowdhury
   institution: IIT Kanpur
   designation: Assistant Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-08-10"
   visit_to: "2026-08-13"
-  profile_pic: '/assets/images/people/visitors/2025/sayak-ray-chowdhury/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/sayak-ray-chowdhury/profile.jpg'
   website: https://sites.google.com/view/sayakraychowdhury/home
   google_scholar: https://scholar.google.com/citations?user=Q0_CaxYAAAAJ&hl=en
   linkedin: ''
@@ -632,10 +632,10 @@
   slug: ankur-mani
   institution: University of Minnesota
   designation: Affiliated Faculty
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-08-13"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/ankur-mani/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/ankur-mani/profile.jpg'
   website: https://sites.google.com/umn.edu/amani
   google_scholar: https://scholar.google.com/citations?user=QrWJyPwAAAAJ&hl=en
   linkedin: ''
@@ -653,10 +653,10 @@
   slug: vijay-subramanian
   institution: University of Michigan, Ann Arbor
   designation: Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-08-17"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/vijay-subramanian/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/vijay-subramanian/profile.jpg'
   website: https://subramanian.engin.umich.edu/
   google_scholar: https://scholar.google.com/citations?user=CuAYQ6gAAAAJ&hl=en
   linkedin: ''
@@ -674,10 +674,10 @@
   slug: pravin-nair
   institution: IIT Madras
   designation: Assistant Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-08-17"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/pravin-nair/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/pravin-nair/profile.jpg'
   website: https://pravin1390.github.io/
   google_scholar: https://scholar.google.com/citations?user=VTqK0FMAAAAJ&hl=en
   linkedin: ''
@@ -695,10 +695,10 @@
   slug: dheeraj-nagaraj
   institution: Google DeepMind
   designation: Research Scientist
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-08-31"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/dheeraj-nagaraj/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/dheeraj-nagaraj/profile.jpg'
   website: http://dheerajnagaraj.com/
   google_scholar: https://scholar.google.com/citations?user=0g80b7sAAAAJ&hl=en
   linkedin: ''
@@ -716,10 +716,10 @@
   slug: ashutosh-gore
   institution: Reliance Jio
   designation: VP Engineering
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-09-07"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/ashutosh-gore/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/ashutosh-gore/profile.jpg'
   website: https://www.linkedin.com/in/adgore/
   google_scholar: ''
   linkedin: ''
@@ -737,10 +737,10 @@
   slug: jithin-ravi
   institution: IIT Kharagpur
   designation: Assistant Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-09-21"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/jithin-ravi/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/jithin-ravi/profile.jpg'
   website: https://sites.google.com/view/rjithin/home
   google_scholar: https://scholar.google.com/citations?user=oPtbq9sAAAAJ&hl=en
   linkedin: ''
@@ -758,10 +758,10 @@
   slug: dinesh-bharadia
   institution: University of California San Diego
   designation: Associate Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-10-12"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/dinesh-bharadia/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/dinesh-bharadia/profile.jpg'
   website: https://dineshb.ucsd.edu/
   google_scholar: https://scholar.google.com/citations?user=5SjaXJsAAAAJ&hl=en
   linkedin: ''
@@ -779,10 +779,10 @@
   slug: mrityunjoy-chakraborty
   institution: IIT Kharagpur
   designation: VSNL Chair Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-10-12"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/mrityunjoy-chakraborty/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/mrityunjoy-chakraborty/profile.jpg'
   website: https://facweb.iitkgp.ac.in/~mchakraborty/
   google_scholar: https://scholar.google.com/citations?user=15pXJ7cAAAAJ&hl=en
   linkedin: ''
@@ -800,10 +800,10 @@
   slug: seshan-srirangarajan
   institution: IIT Delhi
   designation: Associate Professor
-  academic_year: 2025
+  academic_year: 2026
   visit_from: "2026-11-16"
   visit_to: ''
-  profile_pic: '/assets/images/people/visitors/2025/seshan-srirangarajan/profile.jpg'
+  profile_pic: '/assets/images/people/visitors/2026/seshan-srirangarajan/profile.jpg'
   website: https://web.iitd.ac.in/~seshan/
   google_scholar: https://scholar.google.com/citations?user=ijFjQ7oAAAAJ&hl=en
   linkedin: ''

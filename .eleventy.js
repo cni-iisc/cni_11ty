@@ -29,11 +29,11 @@ const getAcademicYears = (file) => {
 const getVisitorYears = () => getAcademicYears("visitors.yml");
 const getVisitYears = () => getAcademicYears("visits.yml");
 
-// Academic year the site currently belongs to (Jul–Jun): Sept 2026 => 2026,
-// Jan 2026 => 2025.
+// Academic year the site currently belongs to (Aug–Jul): Sept 2026 => 2026,
+// Jul 2026 => 2025.
 const getCurrentAcademicYear = () => {
   const now = new Date();
-  return now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  return now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
 };
 
 // ISO date (YYYY-MM-DD) -> "13 Jan 2026", parsed in UTC to avoid day drift.
