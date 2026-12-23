@@ -1,0 +1,13 @@
+{#- Year switcher shared by the /newsletters/<year>/ archive pages. Expects
+    `this_year`. Add a new year here once. -#}
+<div class="dropdown text-center">
+  <button class="btn dropdown-toggle button-year" type="button" id="yearDropdown" data-bs-toggle="dropdown"
+    aria-expanded="false" style="font-size:20px; width:100px; height:40px;">
+    <span id="selectedYear">{{ this_year }}</span>
+  </button>
+  <ul class="dropdown-menu text-center" aria-labelledby="yearDropdown">
+    {%- for y in [2027, 2026, 2025, 2024, 2023] %}
+    <li><a class="dropdown-item" href="/newsletters/{{ y }}/">{{ y }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>
