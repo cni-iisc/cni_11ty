@@ -39,22 +39,62 @@ For administrative and outreach activities too, we look for individuals who push
         <br><br>
         Please check out the links below to know more and to apply!
     </p>
-    <a href="{{ site.baseurl }}/opportunities/research-associate/" type="button" class="btn button-style"
-        style="margin-top: 10px; margin-bottom: 20px;">
-        <h6 style="margin: 0; padding: 0;">Research Associate</h6>
-    </a>
-    <!--
-    <a href="{{ site.baseurl }}/opportunities/outreach-associate/" type="button" class="btn button-style"
-        style="margin-top: 10px; margin-bottom: 20px;">
-        <h6 style="margin: 0; padding: 0;">Outreach Associate</h6>
-    </a>
-    -->
-    <a href="{{ site.baseurl }}/opportunities/research-intern/" type="button" class="btn button-style"
-        style="margin-top: 10px; margin-bottom: 20px;">
-        <h6 style="margin: 0; padding: 0;">Research Intern</h6>
-    </a>
-    <a href="{{ site.baseurl }}/opportunities/program-executive/" type="button" class="btn button-style"
-        style="margin-top: 10px; margin-bottom: 20px;">
-        <h6 style="margin: 0; padding: 0;">Program Executive</h6>
-    </a>
+    <style>
+        .job-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 10px 0 24px;
+        }
+        .job-buttons .job-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .job-buttons .job-button:hover,
+        .job-buttons .job-button:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+        }
+        .job-buttons .job-button__arrow {
+            font-size: 0.85em;
+            transition: transform 0.2s;
+        }
+        .job-buttons .job-button:hover .job-button__arrow,
+        .job-buttons .job-button:focus-visible .job-button__arrow {
+            transform: translateX(4px);
+        }
+    </style>
+    <div class="job-buttons">
+        <a href="{{ site.baseurl }}/opportunities/program-executive/" class="btn button-style job-button">
+            <i class="fas fa-briefcase" aria-hidden="true"></i>
+            <span>Program Executive</span>
+            <i class="fas fa-arrow-right job-button__arrow" aria-hidden="true"></i>
+        </a>
+        <a href="{{ site.baseurl }}/opportunities/research-associate/" class="btn button-style job-button">
+            <i class="fas fa-flask" aria-hidden="true"></i>
+            <span>Research Associate</span>
+            <i class="fas fa-arrow-right job-button__arrow" aria-hidden="true"></i>
+        </a>
+        <!--
+        <a href="{{ site.baseurl }}/opportunities/outreach-associate/" class="btn button-style job-button">
+            <i class="fas fa-bullhorn" aria-hidden="true"></i>
+            <span>Outreach Associate</span>
+            <i class="fas fa-arrow-right job-button__arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <a href="{{ site.baseurl }}/opportunities/research-intern/" class="btn button-style job-button">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            <span>Research Intern</span>
+            <i class="fas fa-arrow-right job-button__arrow" aria-hidden="true"></i>
+        </a>
+    </div>
 </div>
