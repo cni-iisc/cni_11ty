@@ -337,3 +337,24 @@ body, html {
   font-size: 20px;
   padding: 6px 20px;
 }
+
+/* Hover pop-up on the PhD / MTech fellow cards (_includes/fellows.html) */
+.popover.fellow-popup {
+  max-width: min(420px, 92vw);
+  border: 1px solid var(--navbar-clr);
+  text-align: left;
+}
+
+.popover.fellow-popup .popover-header {
+  background-color: var(--navbar-clr);
+  color: #ffffff;
+}
+
+.popover.fellow-popup .popover-body {
+  background-color: #ffffff;
+  color: #212121;
+}
+
+.fellow-popup-advisor {
+  margin-bottom: 0.5rem;
+}
